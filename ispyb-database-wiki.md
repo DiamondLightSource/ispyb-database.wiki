@@ -1,5 +1,3 @@
-Welcome to the ispyb-database wiki!
-
 # ISPyB MX
 
 This diagram is a work-in-progress and is intended to display the MX tables and their relationships. 
