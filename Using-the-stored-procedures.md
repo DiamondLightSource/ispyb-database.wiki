@@ -1,3 +1,5 @@
+# How to create proposals, sessions, persons and more
+
 On the 'mysql' command line:
 
 ```sql
