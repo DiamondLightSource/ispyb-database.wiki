@@ -18,7 +18,10 @@ Example command:
 
 ## Backup
 
-Example command:
+Example commands:
+
+    mariabackup --user=root --password=1234 --backup --no-lock --target-dir=/tmp/2019-03-15
+    mariabackup --defaults-extra-file=$HOME/mariabackup.cnf --backup --no-lock --target-dir=/tmp/2019-03-15
 
 ## Restore
 
