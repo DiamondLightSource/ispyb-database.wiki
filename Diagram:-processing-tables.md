@@ -1,4 +1,3 @@
-# Processing tables
 ![Diagram](https://github.com/DiamondLightSource/ispyb-database/blob/master/doc/ispyb-processing.png)
 (Right-click and select 'view image' to enlarge.)
 
