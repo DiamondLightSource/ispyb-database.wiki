@@ -1,6 +1,8 @@
 On Linux, the MariaDB server, client and other packages can be installed from your Linux distro's repositories, or preferably, from MariaDB's own repository so you get the most recent version. E.g. the default MariaDB version on CentOS 7 is 5.5 which is not supported by the ispyb-database repo. On Debian 9 the default is 10.1 which may work. 
 
-Note that it's also possible to download the binaries into e.g. your home directory and run MariaDB as a non-privileged user - see further down on this page. This can be useful in restricted environments where you don't have privileges to install packages, or maybe for installing multiple versions on a single computer. 
+Perhaps the most convenient solution for a development environment is using containers. See the docker / podman section below for examples.
+
+Note that it's also possible to download the binaries into e.g. your home directory and run MariaDB as a non-privileged user - see further down on this page. This can be useful in restricted environments where you don't have privileges to install packages, or maybe for installing multiple versions on a single computer.
 
 # Setting up the package repository 
 
@@ -36,6 +38,54 @@ Optionally, to set up a password and so forth, which is crucial for production e
 Optionally, to set up a password and so forth, which is crucial for production environments:
 
     sudo mysql_secure_installation
+
+
+# Using containers: docker / podman
+
+Example commands for podman below, but if you have docker, then I think you can simply replace 'podman' with 'docker' in these commands:
+
+## Find / install image
+    
+    podman search mariadb
+    podman pull mariadb/server:10.4
+    podman images
+
+## Network and IP address range:
+
+    podman network ls
+
+Choose one - 'podman' should be installed by default.
+
+    podman network inspect podman
+
+The 'subnet' gives you the range of IP addresses you can use.
+
+## Create and start container
+
+    podman run --net podman --ip 10.88.0.5 --name mariadbtest -e MYSQL_ROOT_PASSWORD=mypass -d mariadb/server:10.4
+    podman start mariadbtest
+
+Verify that it's running:
+
+    podman ps
+
+You can also log in to the container:
+
+    podman exec -it mariadbtest bash
+
+## Connecting to the MariaDB server
+
+Now that the container is running, you can connect to the database the usual way. You know what the IP address is, and the port is the default one - 3306.
+
+    mariadb -h10.88.0.5 -uroot -pmypass
+
+## Stop and remove a container
+
+    podman stop mariadbtest
+
+Only do this if you no longer need the container:
+
+    podman rm -v mariadbtest
 
 
 # Installing and running MariaDB server as a non-privileged user 
