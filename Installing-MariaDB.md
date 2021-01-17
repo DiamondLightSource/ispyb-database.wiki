@@ -1,15 +1,15 @@
-On Linux, the MariaDB server, client and other packages can be installed from your Linux distro's repositories, or preferably, from MariaDB's own repository so you get the most recent version. E.g. the default MariaDB version on CentOS 7 is 5.5 which is not supported by the ispyb-database repo. On Debian 9 the default is 10.1 which may work. 
+There are several options:
 
-Perhaps the most convenient solution for a development environment is using containers. See the docker / podman section below for examples.
+1. On Linux, the MariaDB server, client and other packages can be installed from your Linux distro's repositories, or preferably, from MariaDB's own repository so you get the most recent version. E.g. the default MariaDB version on CentOS 7 is 5.5 which is not supported by the ispyb-database repo. On Debian 9 the default is 10.1 which may work. 
 
-Note that it's also possible to download the binaries into e.g. your home directory and run MariaDB as a non-privileged user - see further down on this page. This can be useful in restricted environments where you don't have privileges to install packages, or maybe for installing multiple versions on a single computer.
+1. Perhaps the most convenient solution for a development environment is using containers. See the docker / podman section below for examples.
 
-# Setting up the package repository 
+1. Note that it's also possible to download the binaries into e.g. your home directory and run MariaDB as a non-privileged user - see further down on this page. This can be useful in restricted environments where you don't have privileges to install packages, or maybe for installing multiple versions on a single computer.
+
+# Installing the MariaDB packages
 
 Use the [MariaDB configuration repository tool](http://downloads.mariadb.org/mariadb/repositories/) to get the repository configuration file needed.
  
-# Example install commands
-
 Here are just some example install commands, but please refer to MariaDB for authoritative and exhaustive documentation - see [here](https://mariadb.com/kb/en/library/getting-installing-and-upgrading-mariadb/).
 
 ## Ubuntu/Debian
