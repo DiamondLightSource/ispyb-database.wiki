@@ -73,6 +73,16 @@ You can also log in to the container:
 
     podman exec -it mariadbtest bash
 
+And while you're there, you might want to see which time zone the container has:
+
+    ll /etc/localtime
+    lrwxrwxrwx 1 root root 24 Dec  7 04:55 /etc/localtime -> /usr/share/zoneinfo//UTC
+
+You may want to set the same time zone as your on host machine:
+
+    mv /etc/localtime /etc/localtime-backup
+    ln -s /usr/share/zoneinfo/Europe/London /etc/localtime
+
 ## Connecting to the MariaDB server
 
 Now that the container is running, you can connect to the database the usual way. You know what the IP address is, and the port is the default one - 3306.
