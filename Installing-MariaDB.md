@@ -1,6 +1,6 @@
-There are several options:
+There are several options depending on your environment:
 
-1. On Linux, the MariaDB server, client and other packages can be installed from your Linux distro's repositories, or preferably, from MariaDB's own repository so you get the most recent version. E.g. the default MariaDB version on CentOS 7 is 5.5 which is not supported by the ispyb-database repo. On Debian 9 the default is 10.1 which may work. 
+1. On Linux/*BSD, the MariaDB server, client and other packages can be installed from your OS's/Linux distro's repositories, or preferably, from MariaDB's own repository so you get the most recent version. E.g. the default MariaDB version on CentOS 7 is 5.5 which is not supported by the ispyb-database repo. On Debian 9 the default is 10.1 which may work. 
 
 1. Perhaps the most convenient solution for a development environment is using containers. See the docker / podman section below for examples.
 
