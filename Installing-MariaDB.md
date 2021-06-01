@@ -39,6 +39,9 @@ Optionally, to set up a password and so forth, which is crucial for production e
 
     sudo mysql_secure_installation
 
+## Post-install considerations
+
+After installing the MariaDB server and client, consider securing the installation by running `mariadb-secure-installation` (or `mysql_secure_installation` on MariaDB 10.3 or older). 
 
 # Using containers: docker / podman
 
