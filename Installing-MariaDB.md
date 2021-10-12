@@ -60,19 +60,18 @@ Also make sure that `/proc/sys/user/max_user_namespaces` contains a number great
     podman pull mariadb/server:10.4
     podman images
 
-## Method 1: Create a container using a specific network and IP address:
+## Method 1: Create a container using a podman IP address:
+
+List networks and choose one - 'podman' should be installed by default:
 
     podman network ls
-
-Choose one - 'podman' should be installed by default.
-
     podman network inspect podman
 
-The 'subnet' gives you the range of IP addresses you can use.
+In the JSON output, the 'subnet' gives you the range of IP addresses you can use. Choose one and specify it in a command like:
 
     podman run --net podman --ip 10.88.0.5 --name mariadbtest -e MYSQL_ROOT_PASSWORD=mypass -d mariadb/server:10.4
 
-## Method 2: Create a container without specifying network and IP address:
+## Method 2: Create a container with the mariadb server exposed on 127.0.0.1:3306:
 
     podman create -p 127.0.0.1:3306:3306 --name mariadbtest -e MARIADB_ROOT_PASSWORD=mypass mariadb:10.4
 
