@@ -45,7 +45,14 @@ After installing the MariaDB server and client, consider securing the installati
 
 # Using containers: docker / podman
 
-Example commands for podman below, but if you have docker, then I think you can simply replace 'podman' with 'docker' in these commands:
+Example commands for podman are used below, but in general I think you can simply replace 'podman' with 'docker' in the commands below if you prefer that. Podman has the advantage that it can run without sudo privileges, although you do need to make some config changes - run something like this as root:
+
+    usermod --add-subuids 200000-201000 --add-subgids 200000-201000 $YOUR_USER
+
+Also make sure that `/proc/sys/user/max_user_namespaces` contains a number greater than 0: 
+
+    cat /proc/sys/user/max_user_namespaces
+    sysctl user.max_user_namespaces=15000
 
 ## Find / install image
     
@@ -53,7 +60,7 @@ Example commands for podman below, but if you have docker, then I think you can 
     podman pull mariadb/server:10.4
     podman images
 
-## Network and IP address range:
+## Method 1: Create a container using a specific network and IP address:
 
     podman network ls
 
@@ -63,13 +70,15 @@ Choose one - 'podman' should be installed by default.
 
 The 'subnet' gives you the range of IP addresses you can use.
 
-## Create and start container
-
     podman run --net podman --ip 10.88.0.5 --name mariadbtest -e MYSQL_ROOT_PASSWORD=mypass -d mariadb/server:10.4
+
+## Method 2: Create a container without specifying network and IP address:
+
+    podman create -p 127.0.0.1:3306:3306 --name mariadbtest -e MARIADB_ROOT_PASSWORD=mypass mariadb:10.4
+
+## Start and verify container is running:
+
     podman start mariadbtest
-
-Verify that it's running:
-
     podman ps
 
 You can also log in to the container:
@@ -88,7 +97,7 @@ You may want to set the same time zone as your on host machine:
 
 ## Connecting to the MariaDB server
 
-Now that the container is running, you can connect to the database the usual way. You know what the IP address is, and the port is the default one - 3306.
+Now that the container is running, you can connect to the database the usual way. The IP address is the one you specified in method 1 or 127.0.0.1 in method 2 - and the port is the default one - 3306.
 
     mariadb -h10.88.0.5 -uroot -pmypass
 
