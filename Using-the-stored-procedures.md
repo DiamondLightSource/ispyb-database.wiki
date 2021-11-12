@@ -3,8 +3,8 @@
 On the 'mysql' command line:
 
 ```sql
--- change to the ispyb schema:
-USE ispyb;
+-- change to your ispyb schema:
+USE ispyb_build;
 
 -- initialise a variable, create the proposal, see the proposal you created:
 SET @pid := NULL;
