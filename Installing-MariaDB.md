@@ -96,7 +96,9 @@ You may want to set the same time zone as on your host machine:
 
 ## Connecting to the MariaDB server
 
-Now that the container is running, you can connect to the database the usual way. The IP address is the one you specified in method 1 or 127.0.0.1 in method 2 - and the port is the default one - 3306.
+Now that the container is running, you can connect to the database the usual way - but only if you have a mariadb client. This could be the standard CLI client from MariaDB a.k.a. 'mariadb' or 'mysql' in older versions, or it could be a client such as DBeaver or Python with the mariadb package installed.
+
+The IP address is the one you specified in method 1 or 127.0.0.1 in method 2 - and the port is the default one - 3306. Assuming you use the standard CLI client, you can connect with:
 
     mariadb -h10.88.0.5 -uroot -pmypass
 
