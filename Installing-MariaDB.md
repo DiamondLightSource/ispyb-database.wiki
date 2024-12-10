@@ -103,11 +103,11 @@ The IP address is the one you specified in method 2 or 127.0.0.1 in method 1 - a
 
 ## Stop and remove a container
 
-    podman stop mariadbtest
+    podman stop ispyb-database
 
 Only do this if you no longer need the container:
 
-    podman rm -v mariadbtest
+    podman rm -v ispyb-database
 
 
 # Installing and running MariaDB server as a non-privileged user 
