@@ -1,12 +1,12 @@
 There are several options depending on your environment:
 
-1. On Linux/*BSD, the MariaDB server, client and other packages can be installed from your OS's/Linux distro's repositories, or preferably, from MariaDB's own repository so you get the most recent version. E.g. the default MariaDB version on CentOS 7 is 5.5 which is not supported by the ispyb-database repo. On Debian 9 the default is 10.1 which may work. 
+1. On Linux/*BSD, the MariaDB server, client and other packages can be installed from your OS's/Linux distro's repositories, or optionally, from MariaDB's own repository so you get the most recent version. 
 
 1. Perhaps the most convenient solution for a development environment is using containers. See the docker / podman section below for examples.
 
 1. Note that it's also possible to download the binaries into e.g. your home directory and run MariaDB as a non-privileged user - see further down on this page. This can be useful in restricted environments where you don't have privileges to install packages, or maybe for installing multiple versions on a single computer.
 
-# Installing the MariaDB packages
+# Installing the MariaDB packages provided by your OS/distro
 
 Use the [MariaDB configuration repository tool](http://downloads.mariadb.org/mariadb/repositories/) to get the repository configuration file needed.
  
@@ -20,7 +20,6 @@ Here are just some example install commands, but please refer to MariaDB for aut
 Optionally, to set up a password and so forth, which is crucial for production environments:
 
     sudo mysql_secure_installation
-
 
 ## CentOS/Redhat
 
@@ -43,7 +42,7 @@ Optionally, to set up a password and so forth, which is crucial for production e
 
 After installing the MariaDB server and client, consider securing the installation by running `mariadb-secure-installation` (or `mysql_secure_installation` on MariaDB 10.3 or older). 
 
-# Using containers: docker / podman
+# Using containers: podman / docker
 
 Example commands for podman are used below, but in general I think you can simply replace 'podman' with 'docker' in the commands below if you prefer that. Podman has the advantage that it can run without sudo privileges, although you do need to make some config changes - run something like this as root:
 
@@ -54,13 +53,17 @@ Also make sure that `/proc/sys/user/max_user_namespaces` contains a number great
     cat /proc/sys/user/max_user_namespaces
     sysctl user.max_user_namespaces=15000
 
-## Find / install image
-    
-    podman search mariadb
-    podman pull mariadb/server:10.4
-    podman images
+Thanks to the provided `Dockerfile`, we can easily create a container image which includes both MariaDB and the ispyb-database schema:
 
-## Method 1: Create a container using a podman IP address:
+    podman build -t ispyb-database .
+
+Make a note of the image hash in the last line of output.
+
+## Method 1: Create a container with the mariadb server exposed on 127.0.0.1:3306:
+
+    podman create -p 127.0.0.1:3306:3306 --name ispyb-database -e MARIADB_ROOT_PASSWORD=rootpassword <image hash>
+
+## Method 2: Create a container using a podman IP address:
 
 List networks and choose one - 'podman' should be installed by default:
 
@@ -69,20 +72,16 @@ List networks and choose one - 'podman' should be installed by default:
 
 In the JSON output, the 'subnet' gives you the range of IP addresses you can use. Choose one and specify it in a command like:
 
-    podman run --net podman --ip 10.88.0.5 --name mariadbtest -e MYSQL_ROOT_PASSWORD=mypass -d mariadb/server:10.4
-
-## Method 2: Create a container with the mariadb server exposed on 127.0.0.1:3306:
-
-    podman create -p 127.0.0.1:3306:3306 --name mariadbtest -e MARIADB_ROOT_PASSWORD=mypass mariadb:10.4
+    podman run --net podman --ip 10.88.0.5 --name ispyb-database -e MYSQL_ROOT_PASSWORD=rootpassword -d <image hash>
 
 ## Start and verify container is running:
 
-    podman start mariadbtest
+    podman start ispyb-database
     podman ps
 
 You can also log in to the container:
 
-    podman exec -it mariadbtest bash
+    podman exec -it ispyb-database bash
 
 And while you're there, you might want to see which time zone the container has:
 
@@ -98,7 +97,7 @@ You may want to set the same time zone as on your host machine:
 
 Now that the container is running, you can connect to the database the usual way - **but only if you have a mariadb client**. This could be e.g. the standard CLI client from MariaDB a.k.a. `mariadb` or `mysql` in older versions, or it could be a client such as DBeaver or Python with the mariadb package installed.
 
-The IP address is the one you specified in method 1 or 127.0.0.1 in method 2 - and the port is the default one - 3306. Assuming you use the standard CLI `mariadb` client, you can connect with:
+The IP address is the one you specified in method 2 or 127.0.0.1 in method 1 - and the port is the default one - 3306. Assuming you use the standard CLI `mariadb` client, you can connect with:
 
     mariadb -h10.88.0.5 -uroot -pmypass
 
